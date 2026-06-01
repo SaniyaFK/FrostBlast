@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>FROST BLAST | Engineered for the Elite</title>
+    
+    <!-- Tailwind CSS CDN with Plugins -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;700&family=Space+Mono:wght@400;700&family=Sora:wght@600;700;800&family=Outfit:wght@300;400;600;800&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    
+    <!-- Tailwind Configuration -->
+    <script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                "on-secondary": "#00373a",
+                "on-background": "#e5e2e1",
+                "on-secondary-fixed-variant": "#004f53",
+                "inverse-surface": "#e5e2e1",
+                "surface-container-lowest": "#0e0e0e",
+                "outline-variant": "#424655",
+                "error": "#ffb4ab",
+                "inverse-on-surface": "#313030",
+                "secondary": "#dcfdff",
+                "surface-container-high": "#2a2a2a",
+                "on-surface": "#e5e2e1",
+                "on-tertiary": "#2f3131",
+                "primary-fixed-dim": "#b0c6ff",
+                "on-secondary-container": "#006a6f",
+                "primary-fixed": "#d9e2ff",
+                "on-tertiary-fixed": "#1a1c1c",
+                "secondary-container": "#00f1fd",
+                "on-tertiary-container": "#282a2a",
+                "on-primary-fixed": "#001945",
+                "surface-tint": "#b0c6ff",
+                "outline": "#8c90a1",
+                "inverse-primary": "#0058cb",
+                "secondary-fixed": "#6ff6ff",
+                "tertiary-container": "#909191",
+                "primary": "#b0c6ff",
+                "surface-container-highest": "#353534",
+                "on-tertiary-fixed-variant": "#464747",
+                "on-primary-fixed-variant": "#00429c",
+                "surface-bright": "#3a3939",
+                "on-surface-variant": "#c2c6d8",
+                "on-primary": "#002d6f",
+                "surface-container-low": "#1c1b1b",
+                "primary-container": "#568dff",
+                "on-error": "#690005",
+                "secondary-fixed-dim": "#00dce6",
+                "on-secondary-fixed": "#002022",
+                "on-primary-container": "#002661",
+                "surface": "#131313",
+                "error-container": "#93000a",
+                "on-error-container": "#ffdad6",
+                "tertiary-fixed-dim": "#c6c6c6",
+                "surface-dim": "#131313",
+                "tertiary": "#c6c6c6",
+                "surface-variant": "#353534",
+                "tertiary-fixed": "#e3e2e2",
+                "background": "#131313",
+                "surface-container": "#201f1f"
+            },
+            "borderRadius": {
+                "DEFAULT": "0.125rem",
+                "lg": "0.25rem",
+                "xl": "0.5rem",
+                "full": "0.75rem"
+            },
+            "spacing": {
+                "margin-mobile": "20px",
+                "container-max": "1440px",
+                "gutter": "24px",
+                "margin-desktop": "80px",
+                "unit": "8px"
+            },
+            "fontFamily": {
+                "body-md": ["Hanken Grotesk"],
+                "label-tech": ["Space Mono"],
+                "body-lg": ["Hanken Grotesk"],
+                "headline-lg": ["Sora"],
+                "headline-md": ["Sora"],
+                "headline-lg-mobile": ["Sora"],
+                "display-lg": ["Sora"]
+            },
+            "fontSize": {
+                "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                "label-tech": ["12px", {"lineHeight": "16px", "letterSpacing": "0.1em", "fontWeight": "500"}],
+                "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                "headline-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                "headline-md": ["32px", {"lineHeight": "40px", "fontWeight": "600"}],
+                "headline-lg-mobile": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                "display-lg": ["72px", {"lineHeight": "80px", "letterSpacing": "-0.04em", "fontWeight": "800"}]
+            }
+          },
+        },
+      }
+    </script>
+    
+    <style>
+        .glass {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .neon-glow {
+            box-shadow: 0 0 20px rgba(0, 241, 253, 0.3);
+        }
+        .neon-text {
+            text-shadow: 0 0 15px rgba(0, 241, 253, 0.6);
+        }
+        .frost-gradient {
+            background: linear-gradient(135deg, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0) 100%);
+        }
+        .smooth-transition {
+            transition: all 400ms cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #131313; }
+        ::-webkit-scrollbar-thumb { background: #00f1fd; border-radius: 10px; }
+    </style>
+
+    <!-- Custom Canvas Scroll Animation Stylesheet -->
+    <link rel="stylesheet" href="style.css" id="theme-style">
+</head>
+<body class="bg-background text-on-background font-body-md overflow-x-hidden">
+
+    <!-- 1. PREMIUM PRELOADER SCREEN -->
+    <div id="preloader" class="preloader-overlay">
+        <div class="preloader-content">
+            <div class="preloader-logo">
+                <span class="logo-frost">FROST</span><span class="logo-blast">BLAST</span>
+            </div>
+            <div class="preloader-spinner-container">
+                <div class="preloader-spinner"></div>
+                <div class="preloader-spinner-inner"></div>
+            </div>
+            <div class="loading-status-container">
+                <span id="loading-text">Initializing Core Cryo-Systems...</span>
+                <div class="progress-bar-track">
+                    <div id="progress-bar-fill" class="progress-bar-fill" style="width: 0%"></div>
+                </div>
+                <span id="loading-percentage">0%</span>
+            </div>
+        </div>
+        <div class="preloader-grid-bg"></div>
+    </div>
+
+    <!-- 2. MAIN HEADER NAVIGATION (Tailwind navigation from code.html) -->
+    <nav id="header-nav" class="fixed w-full top-0 z-50 bg-surface/10 dark:bg-surface/10 backdrop-blur-xl border-b border-white/10 shadow-[0_0_20px_rgba(0,241,253,0.1)]">
+        <div class="flex justify-between items-center px-margin-mobile md:px-margin-desktop py-4 max-w-container-max mx-auto">
+            <div class="text-headline-md font-headline-md font-extrabold tracking-tighter text-primary dark:text-primary">
+                FROST BLAST
+            </div>
+            <div class="hidden md:flex gap-8">
+                <a class="text-secondary dark:text-secondary font-bold border-b-2 border-secondary pb-1 font-label-tech text-label-tech" href="#animation-section">Home</a>
+                <a class="text-on-surface-variant dark:text-on-surface-variant hover:text-primary transition-colors font-label-tech text-label-tech" href="#features">Features</a>
+                <a class="text-on-surface-variant dark:text-on-surface-variant hover:text-primary transition-colors font-label-tech text-label-tech" href="#flavor-vault">Flavor Vault</a>
+                <a class="text-on-surface-variant dark:text-on-surface-variant hover:text-primary transition-colors font-label-tech text-label-tech" href="#ingredients">Ingredients</a>
+                <a class="text-on-surface-variant dark:text-on-surface-variant hover:text-primary transition-colors font-label-tech text-label-tech" href="#community">Community</a>
+            </div>
+            <button class="bg-secondary-container text-on-secondary-container px-6 py-2 font-label-tech text-label-tech font-bold hover:scale-95 transition-transform neon-glow">
+                ORDER NOW
+            </button>
+        </div>
+    </nav>
+
+    <main>
+
+        <!-- 4. PINNED CANVAS ANIMATION SECTION (Stitched Core Scroll Animation) -->
+        <section id="animation-section" class="animation-scroll-track">
+            <!-- The Sticky Viewport Panel -->
+            <div class="animation-sticky-viewport">
+                
+                <!-- Background grids/glows inside viewport -->
+                <div class="viewport-bg-glow"></div>
+                <div class="viewport-grid-bg"></div>
+                
+                <!-- High Performance Canvas for drawing frame sequence -->
+                <canvas id="animation-canvas" class="animation-canvas"></canvas>
+
+                <!-- Floating Overlay Content Cards tied to scroll triggers -->
+                <div class="scroll-story-container">
+                    
+                    <!-- Intro Floating Card (Energy Drink Theme) -->
+                    <div class="story-card hero-story-card active" id="story-card-hero" data-frame-start="1" data-frame-end="45">
+                        <span class="font-label-tech text-label-tech text-primary tracking-[0.3em] uppercase mb-4 block">Cryo-Activated Hydration</span>
+                        <h1 class="hero-title">
+                            <span class="gradient-text">FROST BLAST</span><br/>
+                            <span class="white-text">CRYO ENERGY</span>
+                        </h1>
+                        <p class="hero-tagline">
+                            Infused with sub-zero nootropics and glacial electrolytes. Scroll to activate the freeze sequence.
+                        </p>
+                        <div class="scroll-indicator" id="hero-scroll-indicator">
+                            <div class="mouse-icon">
+                                <div class="mouse-wheel"></div>
+                            </div>
+                            <span class="scroll-text">SCROLL TO FREEZE</span>
+                            <div class="scroll-chevron"></div>
+                        </div>
+                    </div>
+                </div>
+
+
+            </div>
+        </section>
+
+        <!-- 5. FEATURES SECTION (Tailwind Features from code.html) -->
+        <section id="features" class="py-24 bg-surface-container-lowest relative">
+            <div class="container max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop">
+                <div class="text-center mb-16">
+                    <h2 class="font-headline-md text-headline-md mb-4 uppercase tracking-wider text-white">The Frost Protocol</h2>
+                    <div class="h-1 w-20 bg-secondary-container mx-auto"></div>
+                </div>
+                <div class="grid md:grid-cols-3 gap-gutter">
+                    <!-- Feature Card 1 -->
+                    <div class="glass p-10 group hover:border-secondary-container smooth-transition relative overflow-hidden">
+                        <div class="absolute -right-4 -top-4 text-white/5 font-display-lg select-none">01</div>
+                        <span class="material-symbols-outlined text-secondary-container text-5xl mb-6">ac_unit</span>
+                        <h3 class="font-headline-md text-body-lg font-bold mb-4 uppercase text-white">Sub-Zero Cooling</h3>
+                        <p class="text-on-surface-variant font-body-md">Engineered with thermal-stabilization tech that keeps your core temp regulated during peak performance.</p>
+                    </div>
+                    <!-- Feature Card 2 -->
+                    <div class="glass p-10 group hover:border-secondary-container smooth-transition relative overflow-hidden">
+                        <div class="absolute -right-4 -top-4 text-white/5 font-display-lg select-none">02</div>
+                        <span class="material-symbols-outlined text-secondary-container text-5xl mb-6">bolt</span>
+                        <h3 class="font-headline-md text-body-lg font-bold mb-4 uppercase text-white">Rapid Hydration</h3>
+                        <p class="text-on-surface-variant font-body-md">Optimized electrolyte matrix for 3x faster absorption than standard athletic drinks. Stay fueled, stay icy.</p>
+                    </div>
+                    <!-- Feature Card 3 -->
+                    <div class="glass p-10 group hover:border-secondary-container smooth-transition relative overflow-hidden">
+                        <div class="absolute -right-4 -top-4 text-white/5 font-display-lg select-none">03</div>
+                        <span class="material-symbols-outlined text-secondary-container text-5xl mb-6">psychology</span>
+                        <h3 class="font-headline-md text-body-lg font-bold mb-4 uppercase text-white">Mental Focus</h3>
+                        <p class="text-on-surface-variant font-body-md">Infused with neuro-nootropics to sharpen cognitive clarity without the typical caffeine crash.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. FLAVOR VAULT SECTION (Tailwind Flavor Vault from code.html) -->
+        <section id="flavor-vault" class="py-24 relative overflow-hidden">
+            <div class="container max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop">
+                <div class="flex justify-between items-end mb-16">
+                    <div>
+                        <span class="font-label-tech text-label-tech text-primary uppercase">Elite Selection</span>
+                        <h2 class="font-headline-md text-headline-md text-white">THE FLAVOR VAULT</h2>
+                    </div>
+                    <div class="hidden md:flex gap-4">
+                        <button class="p-4 border border-white/10 glass hover:bg-white/10 smooth-transition"><span class="material-symbols-outlined">chevron_left</span></button>
+                        <button class="p-4 border border-white/10 glass hover:bg-white/10 smooth-transition"><span class="material-symbols-outlined">chevron_right</span></button>
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-gutter">
+                    <!-- Flavor Item 1 -->
+                    <div class="relative group cursor-pointer">
+                        <div class="aspect-[3/4] overflow-hidden glass mb-6">
+                            <img class="w-full h-full object-cover group-hover:scale-110 smooth-transition" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBAZgLEuIkn6eXg4DX4_gLmfHBO1Mcs10C7hSR5C6UPCqvF8bRli6twdKwNFmA8uahnq3K2R-k3sufHDDU_l-8cZoVsAvKbzDllrW4Vt8RaIXhn8mf4-emn2nwLe1_jvkgtZCYOwGAcKd9CjEjNpS-L8aCGXuOmG5JFcm7xk05l3CUe5jjLFaURlj7Up-6PRMxlFZhzfadgZJAWg__VoqglBc70KBJxy3safWvCLcP8CXRFfnzb717iLGGK65P4QWxwNo9fEIwx0-OR"/>
+                            <div class="absolute inset-0 bg-gradient-to-t from-background to-transparent opacity-60"></div>
+                        </div>
+                        <h4 class="font-label-tech text-label-tech text-secondary mb-1">ARCTIC BERRY</h4>
+                        <p class="text-on-surface-variant text-sm font-body-md">Cold-pressed extraction.</p>
+                    </div>
+                    <!-- Flavor Item 2 -->
+                    <div class="relative group cursor-pointer mt-8">
+                        <div class="aspect-[3/4] overflow-hidden glass mb-6 border-primary/20">
+                            <img class="w-full h-full object-cover group-hover:scale-110 smooth-transition hue-rotate-[260deg]" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBAZgLEuIkn6eXg4DX4_gLmfHBO1Mcs10C7hSR5C6UPCqvF8bRli6twdKwNFmA8uahnq3K2R-k3sufHDDU_l-8cZoVsAvKbzDllrW4Vt8RaIXhn8mf4-emn2nwLe1_jvkgtZCYOwGAcKd9CjEjNpS-L8aCGXuOmG5JFcm7xk05l3CUe5jjLFaURlj7Up-6PRMxlFZhzfadgZJAWg__VoqglBc70KBJxy3safWvCLcP8CXRFfnzb717iLGGK65P4QWxwNo9fEIwx0-OR"/>
+                            <div class="absolute inset-0 bg-gradient-to-t from-background to-transparent opacity-60"></div>
+                        </div>
+                        <h4 class="font-label-tech text-label-tech text-primary mb-1">GLACIAL GRAPE</h4>
+                        <p class="text-on-surface-variant text-sm font-body-md">Zero calorie impact.</p>
+                    </div>
+                    <!-- Flavor Item 3 -->
+                    <div class="relative group cursor-pointer">
+                        <div class="aspect-[3/4] overflow-hidden glass mb-6">
+                            <img class="w-full h-full object-cover group-hover:scale-110 smooth-transition hue-rotate-60" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBAZgLEuIkn6eXg4DX4_gLmfHBO1Mcs10C7hSR5C6UPCqvF8bRli6twdKwNFmA8uahnq3K2R-k3sufHDDU_l-8cZoVsAvKbzDllrW4Vt8RaIXhn8mf4-emn2nwLe1_jvkgtZCYOwGAcKd9CjEjNpS-L8aCGXuOmG5JFcm7xk05l3CUe5jjLFaURlj7Up-6PRMxlFZhzfadgZJAWg__VoqglBc70KBJxy3safWvCLcP8CXRFfnzb717iLGGK65P4QWxwNo9fEIwx0-OR"/>
+                            <div class="absolute inset-0 bg-gradient-to-t from-background to-transparent opacity-60"></div>
+                        </div>
+                        <h4 class="font-label-tech text-label-tech text-green-400 mb-1">NEON LIME</h4>
+                        <p class="text-on-surface-variant text-sm font-body-md">Instant citrus hit.</p>
+                    </div>
+                    <!-- Flavor Item 4 -->
+                    <div class="relative group cursor-pointer mt-8">
+                        <div class="aspect-[3/4] overflow-hidden glass mb-6">
+                            <img class="w-full h-full object-cover group-hover:scale-110 smooth-transition hue-rotate-[180deg]" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBAZgLEuIkn6eXg4DX4_gLmfHBO1Mcs10C7hSR5C6UPCqvF8bRli6twdKwNFmA8uahnq3K2R-k3sufHDDU_l-8cZoVsAvKbzDllrW4Vt8RaIXhn8mf4-emn2nwLe1_jvkgtZCYOwGAcKd9CjEjNpS-L8aCGXuOmG5JFcm7xk05l3CUe5jjLFaURlj7Up-6PRMxlFZhzfadgZJAWg__VoqglBc70KBJxy3safWvCLcP8CXRFfnzb717iLGGK65P4QWxwNo9fEIwx0-OR"/>
+                            <div class="absolute inset-0 bg-gradient-to-t from-background to-transparent opacity-60"></div>
+                        </div>
+                        <h4 class="font-label-tech text-label-tech text-white mb-1">ZERO ABSOLUTE</h4>
+                        <p class="text-on-surface-variant text-sm font-body-md">Pure energy unmasked.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 7. INGREDIENTS SECTION (Tailwind Ingredients from code.html) -->
+        <section id="ingredients" class="py-24 bg-surface relative overflow-hidden">
+            <div class="absolute inset-0 opacity-10 pointer-events-none">
+                <div class="w-full h-full" style="background-image: radial-gradient(circle at 2px 2px, white 1px, transparent 0); background-size: 40px 40px;"></div>
+            </div>
+            <div class="container max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop grid md:grid-cols-2 gap-16 items-center">
+                <div class="space-y-12">
+                    <h2 class="font-headline-md text-headline-md uppercase tracking-tighter text-white">Molecular<br/>DNA</h2>
+                    <div class="space-y-8">
+                        <div class="flex gap-6 items-start">
+                            <div class="h-px w-12 bg-secondary-container mt-4"></div>
+                            <div>
+                                <h4 class="font-label-tech text-label-tech text-secondary mb-2">ARCTIC SPRING WATER</h4>
+                                <p class="text-on-surface-variant font-body-md max-w-md">Sourced from sub-glacial aquifers in the Arctic Circle for unmatched purity and mineral balance.</p>
+                            </div>
+                        </div>
+                        <div class="flex gap-6 items-start">
+                            <div class="h-px w-12 bg-secondary-container mt-4"></div>
+                            <div>
+                                <h4 class="font-label-tech text-label-tech text-secondary mb-2">CYBER-CAFFEINE</h4>
+                                <p class="text-on-surface-variant font-body-md max-w-md">Time-released micro-encapsulated caffeine for sustained alert states without the jitters.</p>
+                            </div>
+                        </div>
+                        <div class="flex gap-6 items-start">
+                            <div class="h-px w-12 bg-secondary-container mt-4"></div>
+                            <div>
+                                <h4 class="font-label-tech text-label-tech text-secondary mb-2">GLACIAL ELECTROLYTES</h4>
+                                <p class="text-on-surface-variant font-body-md max-w-md">Proprietary ion-rich solution designed for maximum cellular rehydration in high-stress environments.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="relative flex justify-center">
+                    <div class="w-80 h-80 rounded-full border border-white/5 flex items-center justify-center relative">
+                        <div class="w-60 h-60 rounded-full border border-secondary/20 flex items-center justify-center relative">
+                            <div class="w-40 h-40 rounded-full border border-secondary-container/40 flex items-center justify-center bg-secondary/10 animate-pulse">
+                                <span class="material-symbols-outlined text-secondary-container text-4xl" style="font-variation-settings: 'FILL' 1;">science</span>
+                            </div>
+                            <!-- Connecting Lines -->
+                            <div class="absolute -top-10 -right-10 w-24 h-px bg-gradient-to-r from-secondary-container to-transparent rotate-45"></div>
+                            <div class="absolute -bottom-10 -left-10 w-24 h-px bg-gradient-to-l from-secondary-container to-transparent rotate-45"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 8. REVIEWS SECTION (Tailwind Reviews from code.html) -->
+        <section id="reviews" class="py-24 bg-surface-container-low overflow-hidden">
+            <div class="container max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop mb-12">
+                <h2 class="font-headline-md text-headline-md text-center text-white">ELITE OPERATOR LOGS</h2>
+            </div>
+            <div class="flex gap-gutter px-margin-mobile overflow-x-auto pb-12 snap-x no-scrollbar">
+                <!-- Review 1 -->
+                <div class="min-w-[350px] glass p-8 snap-center border-l-4 border-l-secondary-container">
+                    <div class="flex text-secondary-container mb-4">
+                        <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+                        <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+                        <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+                        <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+                        <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+                    </div>
+                    <p class="font-body-md text-on-surface mb-6 italic leading-relaxed text-white">"The focus is unlike anything else. I went through a 14-hour session without a single dip in concentration."</p>
+                    <div class="flex items-center gap-4">
+                        <div class="w-10 h-10 rounded-full bg-secondary/20 border border-secondary/30"></div>
+                        <div>
+                            <p class="font-label-tech text-label-tech text-white uppercase">Viper_01</p>
+                            <p class="text-[10px] text-on-surface-variant uppercase tracking-widest">Professional E-Sports</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Review 2 -->
+                <div class="min-w-[350px] glass p-8 snap-center border-l-4 border-l-secondary-container">
+                    <div class="flex text-secondary-container mb-4">
+                        <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+                        <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+                        <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+                        <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+                        <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+                    </div>
+                    <p class="font-body-md text-on-surface mb-6 italic leading-relaxed text-white">"Pure hydration. The cooling effect actually feels like it's coming from inside. It's my go-to for endurance runs."</p>
+                    <div class="flex items-center gap-4">
+                        <div class="w-10 h-10 rounded-full bg-secondary/20 border border-secondary/30"></div>
+                        <div>
+                            <p class="font-label-tech text-label-tech text-white uppercase">Alex Chen</p>
+                            <p class="text-[10px] text-on-surface-variant uppercase tracking-widest">Triathlete</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Review 3 -->
+                <div class="min-w-[350px] glass p-8 snap-center border-l-4 border-l-secondary-container">
+                    <div class="flex text-secondary-container mb-4">
+                        <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+                        <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+                        <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+                        <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+                        <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+                    </div>
+                    <p class="font-body-md text-on-surface mb-6 italic leading-relaxed text-white">"The design caught my eye, the performance kept me. Frost Blast is the future of elite hydration."</p>
+                    <div class="flex items-center gap-4">
+                        <div class="w-10 h-10 rounded-full bg-secondary/20 border border-secondary/30"></div>
+                        <div>
+                            <p class="font-label-tech text-label-tech text-white uppercase">Marcus J.</p>
+                            <p class="text-[10px] text-on-surface-variant uppercase tracking-widest">Tech CEO</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 9. SOCIAL GRID SECTION (Tailwind Social from code.html) -->
+        <section id="community" class="py-24">
+            <div class="container max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop">
+                <div class="text-center mb-16">
+                    <span class="font-label-tech text-label-tech text-secondary-container uppercase mb-2 block">Join the movement</span>
+                    <h2 class="font-headline-md text-headline-md text-white">#FROSTBLAST</h2>
+                </div>
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                    <div class="aspect-square glass overflow-hidden relative group">
+                        <img class="w-full h-full object-cover group-hover:scale-110 smooth-transition" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBAZgLEuIkn6eXg4DX4_gLmfHBO1Mcs10C7hSR5C6UPCqvF8bRli6twdKwNFmA8uahnq3K2R-k3sufHDDU_l-8cZoVsAvKbzDllrW4Vt8RaIXhn8mf4-emn2nwLe1_jvkgtZCYOwGAcKd9CjEjNpS-L8aCGXuOmG5JFcm7xk05l3CUe5jjLFaURlj7Up-6PRMxlFZhzfadgZJAWg__VoqglBc70KBJxy3safWvCLcP8CXRFfnzb717iLGGK65P4QWxwNo9fEIwx0-OR"/>
+                        <div class="absolute inset-0 bg-secondary/20 opacity-0 group-hover:opacity-100 smooth-transition flex items-center justify-center">
+                            <span class="material-symbols-outlined text-white text-4xl">share</span>
+                        </div>
+                    </div>
+                    <div class="aspect-square glass overflow-hidden relative group">
+                        <img class="w-full h-full object-cover group-hover:scale-110 smooth-transition hue-rotate-[200deg]" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBAZgLEuIkn6eXg4DX4_gLmfHBO1Mcs10C7hSR5C6UPCqvF8bRli6twdKwNFmA8uahnq3K2R-k3sufHDDU_l-8cZoVsAvKbzDllrW4Vt8RaIXhn8mf4-emn2nwLe1_jvkgtZCYOwGAcKd9CjEjNpS-L8aCGXuOmG5JFcm7xk05l3CUe5jjLFaURlj7Up-6PRMxlFZhzfadgZJAWg__VoqglBc70KBJxy3safWvCLcP8CXRFfnzb717iLGGK65P4QWxwNo9fEIwx0-OR"/>
+                        <div class="absolute inset-0 bg-secondary/20 opacity-0 group-hover:opacity-100 smooth-transition flex items-center justify-center">
+                            <span class="material-symbols-outlined text-white text-4xl">share</span>
+                        </div>
+                    </div>
+                    <div class="aspect-square glass overflow-hidden relative group">
+                        <img class="w-full h-full object-cover group-hover:scale-110 smooth-transition saturate-150" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBAZgLEuIkn6eXg4DX4_gLmfHBO1Mcs10C7hSR5C6UPCqvF8bRli6twdKwNFmA8uahnq3K2R-k3sufHDDU_l-8cZoVsAvKbzDllrW4Vt8RaIXhn8mf4-emn2nwLe1_jvkgtZCYOwGAcKd9CjEjNpS-L8aCGXuOmG5JFcm7xk05l3CUe5jjLFaURlj7Up-6PRMxlFZhzfadgZJAWg__VoqglBc70KBJxy3safWvCLcP8CXRFfnzb717iLGGK65P4QWxwNo9fEIwx0-OR"/>
+                        <div class="absolute inset-0 bg-secondary/20 opacity-0 group-hover:opacity-100 smooth-transition flex items-center justify-center">
+                            <span class="material-symbols-outlined text-white text-4xl">share</span>
+                        </div>
+                    </div>
+                    <div class="aspect-square glass overflow-hidden relative group">
+                        <img class="w-full h-full object-cover group-hover:scale-110 smooth-transition brightness-75" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBAZgLEuIkn6eXg4DX4_gLmfHBO1Mcs10C7hSR5C6UPCqvF8bRli6twdKwNFmA8uahnq3K2R-k3sufHDDU_l-8cZoVsAvKbzDllrW4Vt8RaIXhn8mf4-emn2nwLe1_jvkgtZCYOwGAcKd9CjEjNpS-L8aCGXuOmG5JFcm7xk05l3CUe5jjLFaURlj7Up-6PRMxlFZhzfadgZJAWg__VoqglBc70KBJxy3safWvCLcP8CXRFfnzb717iLGGK65P4QWxwNo9fEIwx0-OR"/>
+                        <div class="absolute inset-0 bg-secondary/20 opacity-0 group-hover:opacity-100 smooth-transition flex items-center justify-center">
+                            <span class="material-symbols-outlined text-white text-4xl">share</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 10. BUY NOW SECTION (Tailwind Buy Now from code.html) -->
+        <section id="buy-now" class="py-32 relative overflow-hidden bg-gradient-to-t from-blue-900/20 to-surface">
+            <div class="container max-w-container-max mx-auto px-margin-mobile text-center relative z-10">
+                <h2 class="font-display-lg text-headline-lg-mobile md:text-headline-lg mb-4 neon-text tracking-tighter text-white">READY FOR UPGRADE?</h2>
+                <p class="font-body-lg text-body-lg text-on-surface-variant mb-12 max-w-2xl mx-auto">Stop settling for standard. Engineering your peak state begins with the first drop.</p>
+                <button class="bg-secondary-container text-on-secondary-container px-16 py-6 font-label-tech text-body-lg font-extrabold hover:scale-110 smooth-transition neon-glow tracking-[0.2em]">
+                    GET BLASTED
+                </button>
+            </div>
+            <!-- Background Can Shadow -->
+            <div class="absolute -bottom-1/4 left-1/2 -translate-x-1/2 opacity-10 pointer-events-none">
+                <img alt="Background Shadow" class="w-[800px]" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBAZgLEuIkn6eXg4DX4_gLmfHBO1Mcs10C7hSR5C6UPCqvF8bRli6twdKwNFmA8uahnq3K2R-k3sufHDDU_l-8cZoVsAvKbzDllrW4Vt8RaIXhn8mf4-emn2nwLe1_jvkgtZCYOwGAcKd9CjEjNpS-L8aCGXuOmG5JFcm7xk05l3CUe5jjLFaURlj7Up-6PRMxlFZhzfadgZJAWg__VoqglBc70KBJxy3safWvCLcP8CXRFfnzb717iLGGK65P4QWxwNo9fEIwx0-OR"/>
+            </div>
+        </section>
+    </main>
+
+    <!-- 11. FOOTER (Tailwind Footer from code.html) -->
+    <footer class="w-full py-16 px-margin-mobile md:px-margin-desktop bg-surface-container-lowest dark:bg-surface-container-lowest border-t border-white/5">
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-gutter max-w-container-max mx-auto">
+            <div class="space-y-6">
+                <div class="text-headline-md font-headline-md text-primary">FROST BLAST</div>
+                <p class="text-on-surface-variant text-body-md">Engineered for the elite, designed for performance. The next evolution in athletic hydration.</p>
+            </div>
+            <div>
+                <h4 class="font-label-tech text-label-tech text-tertiary mb-6 uppercase tracking-widest text-slate-400">Navigation</h4>
+                <ul class="space-y-4">
+                    <li><a class="text-on-surface-variant hover:text-secondary transition-colors duration-400 font-body-md" href="#">Privacy Policy</a></li>
+                    <li><a class="text-on-surface-variant hover:text-secondary transition-colors duration-400 font-body-md" href="#">Terms of Service</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="font-label-tech text-label-tech text-tertiary mb-6 uppercase tracking-widest text-slate-400">Company</h4>
+                <ul class="space-y-4">
+                    <li><a class="text-on-surface-variant hover:text-secondary transition-colors duration-400 font-body-md" href="#">Distribution</a></li>
+                    <li><a class="text-on-surface-variant hover:text-secondary transition-colors duration-400 font-body-md" href="#">Contact</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="font-label-tech text-label-tech text-tertiary mb-6 uppercase tracking-widest text-slate-400">Laboratory</h4>
+                <div class="text-on-surface-variant font-body-md">
+                    2400 Glacial Way<br/>
+                    Arctic Sector 7<br/>
+                    HQ@FROSTBLAST.TECH
+                </div>
+            </div>
+        </div>
+        <div class="max-w-container-max mx-auto mt-16 pt-8 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-4">
+            <div class="text-on-surface-variant font-label-tech text-label-tech">
+                © 2024 FROST BLAST ENERGY. ENGINEERED FOR THE ELITE.
+            </div>
+            <div class="flex gap-6">
+                <span class="material-symbols-outlined text-on-surface-variant hover:text-secondary transition-colors cursor-pointer">social_leaderboard</span>
+                <span class="material-symbols-outlined text-on-surface-variant hover:text-secondary transition-colors cursor-pointer">terminal</span>
+                <span class="material-symbols-outlined text-on-surface-variant hover:text-secondary transition-colors cursor-pointer">monitoring</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Core Interactive Canvas Scroll Engine -->
+    <script src="script.js"></script>
+
+    <!-- Additional Animations Script from code.html -->
+    <script>
+        // Smooth reveal animations for standard sections
+        document.addEventListener('DOMContentLoaded', () => {
+            const observerOptions = {
+                threshold: 0.1
+            };
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('opacity-100', 'translate-y-0');
+                        entry.target.classList.remove('opacity-0', 'translate-y-10');
+                    }
+                });
+            }, observerOptions);
+
+            // Select only standard sections to apply fade-in transitions (avoiding canvas track layout which needs sticky scroll physics)
+            document.querySelectorAll('section:not(#animation-section)').forEach(section => {
+                section.classList.add('smooth-transition', 'opacity-0', 'translate-y-10');
+                observer.observe(section);
+            });
+        });
+
+        // Float animation for the static can
+        const style = document.createElement('style');
+        style.innerHTML = `
+            @keyframes float {
+                0% { transform: translateY(0px) rotate(0deg); }
+                50% { transform: translateY(-20px) rotate(2deg); }
+                100% { transform: translateY(0px) rotate(0deg); }
+            }
+            .animate-float {
+                animation: float 6s ease-in-out infinite;
+            }
+            .no-scrollbar::-webkit-scrollbar {
+                display: none;
+            }
+            .no-scrollbar {
+                -ms-overflow-style: none;
+                scrollbar-width: none;
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>
