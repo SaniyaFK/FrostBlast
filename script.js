@@ -45,49 +45,76 @@ document.addEventListener("DOMContentLoaded", () => {
     let autoplayDirection = 1;
     let autoplaySpeed = 0.5; // Increments per frame loop
 
-    // 3. ASYNCHRONOUS IMAGE PRELOADER
+    // 3. ASYNCHRONOUS IMAGE PRELOADER (Self-Healing Fallback Loader)
     function preloadImages() {
         return new Promise((resolve) => {
-            FRAME_PATHS.forEach((path, index) => {
-                const img = new Image();
-                img.src = path;
-                img.onload = () => {
-                    loadedCount++;
-                    const percent = Math.floor((loadedCount / TOTAL_FRAMES) * 100);
-                    
-                    // Update Preloader UI
-                    progressBarFill.style.width = `${percent}%`;
-                    loadingPercentage.textContent = `${percent}%`;
-                    
-                    if (percent < 30) {
-                        loadingText.textContent = "Booting Cryo-Thermal Cores...";
-                    } else if (percent < 60) {
-                        loadingText.textContent = "Caching High-Res Frame Assets...";
-                    } else if (percent < 90) {
-                        loadingText.textContent = "Stabilizing Lerp Interpolators...";
-                    } else {
-                        loadingText.textContent = "Flow Rates Peak. System Active.";
-                    }
+            let usePublicFallback = false;
+            let initialLoadStarted = false;
 
-                    if (loadedCount === TOTAL_FRAMES) {
-                        setTimeout(() => {
-                            fadeOutPreloader();
-                            resolve();
-                        }, 500); // Small cushion for visual satisfaction
-                    }
-                };
-                
-                // Fallback for errors to prevent preloader lockup
-                img.onerror = () => {
-                    loadedCount++;
-                    if (loadedCount === TOTAL_FRAMES) {
-                        fadeOutPreloader();
-                        resolve();
-                    }
-                };
-                
-                images.push(img);
-            });
+            function startLoad(prefix) {
+                loadedCount = 0;
+                images.length = 0; // Clear the array for rebuild
+                initialLoadStarted = true;
+
+                for (let i = 1; i <= TOTAL_FRAMES; i++) {
+                    const frameNum = String(i).padStart(3, "0");
+                    const img = new Image();
+                    img.src = `${prefix}ezgif-frame-${frameNum}.jpg`;
+
+                    img.onload = () => {
+                        // If we had to switch to fallback, ignore late loads from the failed attempt
+                        if (prefix === "frames/" && usePublicFallback) return;
+
+                        loadedCount++;
+                        const percent = Math.floor((loadedCount / TOTAL_FRAMES) * 100);
+                        
+                        // Update Preloader UI
+                        if (progressBarFill) progressBarFill.style.width = `${percent}%`;
+                        if (loadingPercentage) loadingPercentage.textContent = `${percent}%`;
+                        
+                        if (loadingText) {
+                            if (percent < 30) {
+                                loadingText.textContent = "Booting Cryo-Thermal Cores...";
+                            } else if (percent < 60) {
+                                loadingText.textContent = "Caching High-Res Frame Assets...";
+                            } else if (percent < 90) {
+                                loadingText.textContent = "Stabilizing Lerp Interpolators...";
+                            } else {
+                                loadingText.textContent = "Flow Rates Peak. System Active.";
+                            }
+                        }
+
+                        if (loadedCount === TOTAL_FRAMES) {
+                            setTimeout(() => {
+                                fadeOutPreloader();
+                                resolve();
+                            }, 500); // Small cushion for visual satisfaction
+                        }
+                    };
+
+                    img.onerror = () => {
+                        // If we are currently loading with "frames/" prefix and we fail, trigger the "public/frames/" fallback
+                        if (prefix === "frames/" && !usePublicFallback) {
+                            console.warn(`Frame ${frameNum} failed to load from frames/. Retrying with public/frames/ fallback...`);
+                            usePublicFallback = true;
+                            // Restart the load with the fallback prefix
+                            startLoad("public/frames/");
+                        } else {
+                            // If the fallback also fails, increment to prevent loader lockup
+                            loadedCount++;
+                            if (loadedCount === TOTAL_FRAMES) {
+                                fadeOutPreloader();
+                                resolve();
+                            }
+                        }
+                    };
+
+                    images.push(img);
+                }
+            }
+
+            // Initialize initial load with standard relative Vite server prefix
+            startLoad("frames/");
         });
     }
 
